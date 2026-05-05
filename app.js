@@ -324,10 +324,15 @@ function addTransaction(data) {
 
   if (data.recurring) {
     const [year, month, day] = data.date.split('-').map(Number);
-    for (let m = month + 1; m <= 12; m++) {
-      const lastDay = new Date(year, m, 0).getDate();
-      const d = Math.min(day, lastDay);
-      const copyDate = `${year}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    // Créer 11 copies glissantes (complète les 12 mois du cycle),
+    // en franchissant le changement d'année si nécessaire
+    for (let i = 1; i <= 11; i++) {
+      const totalMonth = month - 1 + i;          // 0-indexé
+      const copyYear   = year + Math.floor(totalMonth / 12);
+      const copyMonth  = (totalMonth % 12) + 1;  // 1-indexé
+      const lastDay    = new Date(copyYear, copyMonth, 0).getDate();
+      const copyDay    = Math.min(day, lastDay);
+      const copyDate   = `${copyYear}-${String(copyMonth).padStart(2, '0')}-${String(copyDay).padStart(2, '0')}`;
       list.unshift(buildTx(copyDate));
     }
   }
@@ -693,6 +698,30 @@ function initDonutTooltip() {
   });
 }
 
+// ─── SÉLECTEUR DE CATÉGORIES ─────────────────────────────────────────────────
+
+function buildCategorySelects() {
+  // Formulaire : toutes les catégories
+  const txSel = document.getElementById('tx-category');
+  txSel.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat;
+    opt.textContent = cat;
+    txSel.appendChild(opt);
+  });
+
+  // Filtre historique : option "Toutes" + catégories
+  const filterSel = document.getElementById('filter-category');
+  filterSel.innerHTML = '<option value="">Toutes</option>';
+  CATEGORIES.forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat;
+    opt.textContent = cat;
+    filterSel.appendChild(opt);
+  });
+}
+
 // ─── SÉLECTEUR DE MOIS ───────────────────────────────────────────────────────
 
 function buildMonthSelect() {
@@ -786,6 +815,7 @@ document.getElementById('month-select').addEventListener('change', e => {
   refresh();
 });
 
+buildCategorySelects();
 buildMonthSelect();
 updateMonthDisplay();
 document.getElementById('tx-date').value = defaultDateForMonth();
