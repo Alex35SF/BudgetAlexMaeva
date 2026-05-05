@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Budget Alexandre et Maëva</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header class="app-header">
+    <div class="header-inner">
+      <h1>Mon Budget Alexandre et Maëva</h1>
+
+      <div class="header-month">
+        <span class="month-label">Mois</span>
+        <select id="month-select" class="month-select">
+          <!-- rempli par JS -->
+        </select>
+        <span class="month-display" id="month-display"></span>
+      </div>
+
+      <div class="header-balance">
+        <span class="balance-label">Solde du mois</span>
+        <span class="balance-amount" id="header-balance">0,00 €</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- SECTION REVENUS DU FOYER -->
+    <section class="card section-household">
+      <h2 class="section-title">Revenus du foyer</h2>
+
+      <form id="income-form" class="income-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="income-label">Source</label>
+            <input type="text" id="income-label" placeholder="Ex : Salaire, CAF…" required />
+          </div>
+          <div class="form-group form-group--small">
+            <label for="income-amount">Montant</label>
+            <input type="number" id="income-amount" placeholder="0,00" min="0" step="0.01" required />
+          </div>
+          <div class="form-group form-group--small">
+            <label for="income-frequency">Fréquence</label>
+            <select id="income-frequency">
+              <option value="mensuel">Mensuel</option>
+              <option value="annuel">Annuel</option>
+            </select>
+          </div>
+          <div class="form-group form-group--btn">
+            <label class="label-hidden">Ajouter</label>
+            <button type="submit" class="btn btn--secondary">Ajouter</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="income-list" class="income-list">
+        <!-- rempli par JS -->
+      </div>
+
+      <div class="income-total-row">
+        <span>Total mensuel du foyer</span>
+        <strong id="household-total">0,00 €</strong>
+      </div>
+    </section>
+
+    <!-- SECTION AJOUT DE TRANSACTION -->
+    <section class="card section-transaction">
+      <h2 class="section-title">Ajouter une transaction</h2>
+
+      <form id="transaction-form" class="transaction-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tx-type">Type</label>
+            <select id="tx-type">
+              <option value="depense">Dépense</option>
+              <option value="revenu">Revenu ponctuel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tx-amount">Montant (€)</label>
+            <input type="number" id="tx-amount" placeholder="0,00" min="0" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="tx-category">Catégorie</label>
+            <select id="tx-category">
+              <option value="Alimentation">Alimentation</option>
+              <option value="Transport">Transport</option>
+              <option value="Loisirs">Loisirs</option>
+              <option value="Santé">Santé</option>
+              <option value="Énergie">Énergie</option>
+              <option value="Crédit auto">Crédit auto</option>
+              <option value="Crédit immobilier">Crédit immobilier</option>
+              <option value="Assurance">Assurance</option>
+              <option value="Frais de garde Crèche">Frais de garde Crèche</option>
+              <option value="Téléphone - Internet">Téléphone - Internet</option>
+              <option value="École">École</option>
+              <option value="Cantine">Cantine</option>
+              <option value="Autres">Autres</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tx-date">Date</label>
+            <input type="date" id="tx-date" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group form-group--wide">
+            <label for="tx-description">Description</label>
+            <input type="text" id="tx-description" placeholder="Description (optionnel)" />
+          </div>
+          <div class="form-group form-group--btn form-group--check">
+            <label class="checkbox-label" for="tx-recurring">
+              <input type="checkbox" id="tx-recurring" />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Charge récurrente</span>
+            </label>
+          </div>
+          <div class="form-group form-group--btn">
+            <label class="label-hidden">Valider</label>
+            <button type="submit" class="btn btn--primary">Valider</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLEAU DE BORD KPI -->
+    <section class="kpi-grid">
+      <div class="kpi-card kpi-card--balance">
+        <span class="kpi-label">Solde</span>
+        <span class="kpi-value" id="kpi-balance">0,00 €</span>
+      </div>
+      <div class="kpi-card kpi-card--income">
+        <span class="kpi-label">Revenus totaux</span>
+        <span class="kpi-value" id="kpi-income">0,00 €</span>
+      </div>
+      <div class="kpi-card kpi-card--expense">
+        <span class="kpi-label">Dépenses totales</span>
+        <span class="kpi-value" id="kpi-expense">0,00 €</span>
+      </div>
+    </section>
+
+    <!-- GRAPHIQUE DONUT -->
+    <section class="card section-chart">
+      <h2 class="section-title">Répartition des dépenses</h2>
+      <div class="chart-wrapper">
+        <canvas id="donut-chart" width="260" height="260"></canvas>
+        <div id="chart-legend" class="chart-legend">
+          <!-- rempli par JS -->
+        </div>
+      </div>
+      <p class="chart-empty" id="chart-empty">Aucune dépense à afficher.</p>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section class="card section-history">
+      <h2 class="section-title">Historique</h2>
+
+      <div class="filters">
+        <div class="form-group">
+          <label for="filter-type">Type</label>
+          <select id="filter-type">
+            <option value="">Tous</option>
+            <option value="depense">Dépenses</option>
+            <option value="revenu">Revenus ponctuels</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-category">Catégorie</label>
+          <select id="filter-category">
+            <option value="">Toutes</option>
+            <option value="Alimentation">Alimentation</option>
+            <option value="Transport">Transport</option>
+            <option value="Loisirs">Loisirs</option>
+            <option value="Santé">Santé</option>
+            <option value="Énergie">Énergie</option>
+            <option value="Crédit auto">Crédit auto</option>
+            <option value="Crédit immobilier">Crédit immobilier</option>
+            <option value="Assurance">Assurance</option>
+            <option value="Frais de garde Crèche">Frais de garde Crèche</option>
+            <option value="Téléphone - Internet">Téléphone - Internet</option>
+            <option value="École">École</option>
+            <option value="Cantine">Cantine</option>
+            <option value="Autres">Autres</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-from">Du</label>
+          <input type="date" id="filter-from" />
+        </div>
+        <div class="form-group">
+          <label for="filter-to">Au</label>
+          <input type="date" id="filter-to" />
+        </div>
+        <button class="btn btn--ghost" id="filter-reset">Réinitialiser</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Catégorie</th>
+              <th>Description</th>
+              <th class="text-right">Montant</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <!-- rempli par JS -->
+          </tbody>
+        </table>
+        <p class="table-empty" id="table-empty">Aucune transaction enregistrée.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BANNIÈRE ALERTE STOCKAGE -->
+  <div id="storage-warning" class="storage-warning" style="display:none">
+    ⚠️ Le stockage local n'est pas disponible dans ce navigateur. Exportez vos données régulièrement pour ne rien perdre.
+  </div>
+
+  <!-- BANNIÈRE SAUVEGARDE AUTOMATIQUE -->
+  <div id="auto-save-banner" class="auto-save-banner" style="display:none"></div>
+
+  <!-- TOAST SAUVEGARDE -->
+  <div id="save-toast" class="save-toast">✓ Données sauvegardées</div>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p>Données stockées localement sur votre appareil</p>
+      <div class="footer-actions">
+        <button class="btn btn--ghost btn--sm" id="btn-export">⬇ Exporter (.json)</button>
+        <label class="btn btn--ghost btn--sm btn--import" for="btn-import">
+          ⬆ Importer (.json)
+          <input type="file" id="btn-import" accept=".json" style="display:none" />
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
