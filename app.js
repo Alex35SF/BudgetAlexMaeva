@@ -9,23 +9,25 @@ const CATEGORIES = [
   'Alimentation', 'Transport', 'Loisirs', 'Santé', 'Énergie',
   'Crédit auto', 'Crédit immobilier', 'Assurance',
   'Frais de garde Crèche', 'Téléphone - Internet',
-  'École', 'Cantine', 'Autres'
+  'École', 'Cantine', 'Services Streaming', 'Banque', 'Autres'
 ];
 
 const CATEGORY_COLORS = {
-  'Alimentation':          '#f59e0b',
-  'Transport':             '#3b82f6',
-  'Loisirs':               '#a855f7',
-  'Santé':                 '#10b981',
-  'Énergie':               '#f97316',
-  'Crédit auto':           '#6366f1',
-  'Crédit immobilier':     '#0ea5e9',
-  'Assurance':             '#64748b',
-  'Frais de garde Crèche': '#ec4899',
-  'Téléphone - Internet':  '#06b6d4',
-  'École':                 '#8b5cf6',
-  'Cantine':               '#f43f5e',
-  'Autres':                '#94a3b8',
+  'Alimentation':          '#f59e0b',  // amber
+  'Transport':             '#3b82f6',  // bleu
+  'Loisirs':               '#ef4444',  // rouge
+  'Santé':                 '#10b981',  // vert menthe
+  'Énergie':               '#f97316',  // orange
+  'Crédit auto':           '#92400e',  // marron
+  'Crédit immobilier':     '#1e293b',  // noir ardoise
+  'Assurance':             '#6b7280',  // gris
+  'Frais de garde Crèche': '#ec4899',  // rose
+  'Téléphone - Internet':  '#0d9488',  // teal
+  'École':                 '#eab308',  // jaune
+  'Cantine':               '#84cc16',  // vert lime
+  'Services Streaming':    '#7c3aed',  // violet
+  'Banque':                '#b45309',  // brun doré
+  'Autres':                '#94a3b8',  // gris clair
 };
 
 const MONTH_NAMES = [
